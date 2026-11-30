@@ -12,15 +12,19 @@ import NotFound from './NotFound.jsx'
 import '../../css/pages/Logement.css'
 
 export default function Logement() {
+    // useParams récupère la valeur qui remplace :id dans la route /logement/:id.
     const { id } = useParams()
     // La clé réinitialise la fiche et sa galerie quand on change de logement.
     return <LogementDetails key={id} id={id} />
 }
 
 function LogementDetails({ id }) {
+    // result mémorise le statut de la requête, puis la fiche si le serveur l’a trouvée.
     const [result, setResult] = useState({ status: 'loading' })
 
+    // L’effet charge la fiche après son affichage. Le tableau [id] déclare que la requête dépend de cet identifiant.
     useEffect(() => {
+        // Le signal est transmis à fetch pour que la fonction de nettoyage puisse annuler la requête.
         const controller = new AbortController()
 
         async function fetchProperty() {
@@ -29,13 +33,16 @@ function LogementDetails({ id }) {
                     signal: controller.signal,
                 })
 
+                // Une réponse 404 signifie que cet identifiant est inconnu du serveur.
                 if (response.status === 404) {
                     setResult({ status: 'missing' })
                     return
                 }
 
+                // Les autres erreurs HTTP passent dans catch grâce à throw.
                 if (!response.ok) throw new Error('Erreur de chargement')
                 const property = await response.json()
+                // Si la requête est encore active, on enregistre la fiche et son statut ensemble.
                 if (!controller.signal.aborted) setResult({ status: 'ready', property })
             } catch {
                 if (!controller.signal.aborted) setResult({ status: 'error' })
@@ -55,6 +62,7 @@ function LogementDetails({ id }) {
     const { property } = result
     return (
         <main className="logement">
+            {/* La fiche fournit à la galerie le tableau de photos et le titre pour le texte alternatif. */}
             <Gallery pictures={property.pictures} title={property.title} />
 
             <div className="logement-summary">
@@ -72,6 +80,7 @@ function LogementDetails({ id }) {
                 <Collapse title="Description"><p>{property.description}</p></Collapse>
                 <Collapse title="Équipements">
                     <ul className="logement-equipment">
+                        {/* Chaque équipement du tableau devient un élément de liste. */}
                         {property.equipments.map((equipment) => <li key={equipment}>{equipment}</li>)}
                     </ul>
                 </Collapse>

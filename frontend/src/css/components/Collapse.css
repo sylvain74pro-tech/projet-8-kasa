@@ -39,10 +39,12 @@
     content: '';
 }
 
+/* La flèche pivote de 180 degrés quand le panneau est ouvert. */
 .collapse button[aria-expanded="true"] .collapse-chevron {
     transform: rotate(180deg);
 }
 
+/* La hauteur du panneau passe progressivement de zéro à la hauteur de son contenu. */
 .collapse-panel {
     display: grid;
     grid-template-rows: 0fr;
@@ -59,14 +61,13 @@
     overflow: hidden;
 }
 
-/* Le texte glisse dans la zone du panneau, qui masque le contenu dépassant. */
+/* Le contenu glisse de translateY(-100%) à translateY(0) quand le panneau est ouvert. */
 .collapse-motion {
     transform: translateY(-100%);
     transition: transform 250ms ease;
 }
 
-.collapse-panel.is-open /* Le texte glisse dans la zone du panneau, qui masque le contenu dépassant. */
-.collapse-motion {
+.collapse-panel.is-open .collapse-motion {
     transform: translateY(0);
 }
 
@@ -77,8 +78,7 @@
 @media (prefers-reduced-motion: reduce) {
     .collapse-chevron,
     .collapse-panel,
-    /* Le texte glisse dans la zone du panneau, qui masque le contenu dépassant. */
-.collapse-motion {
+    .collapse-motion {
         transition: none;
     }
 }
