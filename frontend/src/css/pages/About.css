@@ -6,12 +6,22 @@
 
 .about-collapses {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 30px;
+    width: 82.5%;
     max-width: 1023px;
     margin: 38px auto 0;
 }
 
 @media (max-width: 640px) {
-    .about { padding-bottom: 20px; }
-    .about-collapses { gap: 20px; margin-top: 19px; }
+    #root > main.about {
+        flex: none;
+        padding-bottom: 20px;
+    }
+
+    .about-collapses {
+        width: 100%;
+        gap: 20px;
+        margin-top: 19px;
+    }
 }
