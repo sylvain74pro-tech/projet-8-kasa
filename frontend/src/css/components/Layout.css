@@ -6,7 +6,7 @@
     justify-content: space-between;
     gap: 16px;
     width: var(--page-width);
-    margin: auto;
+    margin: 0 auto;
     padding: 40px 0 48px;
 }
 

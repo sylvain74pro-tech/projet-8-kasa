@@ -24,4 +24,15 @@
         gap: 20px;
         margin-top: 19px;
     }
+
+    .about .collapse button {
+        min-height: 30px;
+        padding: 7px 10px;
+        line-height: 16px;
+    }
+
+    /* Sur un écran haut, le fond du pied de page remplit l’espace restant. */
+    .about + .site-footer {
+        flex-grow: 1;
+    }
 }
