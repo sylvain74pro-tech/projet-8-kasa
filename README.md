@@ -52,27 +52,3 @@ Sous Windows, si PowerShell bloque npm, utiliser `npm.cmd install` et `npm.cmd s
 Vite ouvre le site dans le navigateur. Si la page ne s’ouvre pas, utiliser l’adresse affichée dans le terminal, généralement [http://localhost:5173](http://localhost:5173).
 
 Vérifier que les cartes apparaissent sur la page d’accueil et ouvrir une fiche de logement. Si les données ne s’affichent pas, vérifier que l’API de l’étape 3 répond sur le port 8080.
-
-## 5. Arrêter et relancer l’application
-
-Pour arrêter les deux serveurs, appuyer sur **Ctrl + C** dans chacun des deux terminaux.
-
-Pour les prochains lancements, exécuter `node server.js` dans `backend`, puis `npm start` dans `frontend`. Répéter `npm install` si les dépendances ont changé.
-
-## 6. Exécuter les tests unitaires
-
-Depuis le dossier `frontend`, lancer les tests de `Card` et de `Collapse` avec Vitest.
-
-```bash
-npx vitest run
-```
-
-## 7. Générer la version de production
-
-Depuis le dossier `frontend`, exécuter la commande suivante.
-
-```bash
-npm run build
-```
-
-Vite crée les fichiers du site dans `frontend/dist`. Pour prévisualiser cette version en local, laisser l’API en marche et exécuter `npm run preview` depuis `frontend`. Ouvrir l’adresse indiquée par Vite.
