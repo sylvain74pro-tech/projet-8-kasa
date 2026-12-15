@@ -41,7 +41,7 @@
 
 /* La flèche pivote de 180 degrés quand le panneau est ouvert. */
 .collapse button[aria-expanded="true"] .collapse-chevron {
-    transform: rotate(180deg);
+    transform: rotate(-180deg);
 }
 
 /* La hauteur du panneau passe progressivement de zéro à la hauteur de son contenu. */
