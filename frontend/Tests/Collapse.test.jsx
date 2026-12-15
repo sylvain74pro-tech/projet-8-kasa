@@ -1,7 +1,7 @@
 // Les tests lisent aria-expanded sur le bouton pour vérifier si le panneau est ouvert ou fermé.
 
 import { render, screen, fireEvent } from '@testing-library/react'
-import Collapse from './Collapse.jsx'
+import Collapse from '../src/jsx/components/Collapse.jsx'
 
 // Avant tout clic, la valeur false indique que le panneau est fermé.
 test('Le panneau est fermé par défaut', () => {

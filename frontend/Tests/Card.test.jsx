@@ -2,7 +2,7 @@
 
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
-import Card from './Card.jsx'
+import Card from '../src/jsx/components/Card.jsx'
 
 // Vérifie que la carte affiche le titre reçu dans la prop title.
 test('Affiche le titre du logement', () => {
