@@ -1,6 +1,6 @@
 # Kasa
 
-Application de location immobilière développée avec React.
+Application de location immobilière développée avec React et Vite dans le cadre du projet 8 OpenClassrooms.
 
 **Prérequis** — Node.js, npm et Git.
 
@@ -17,7 +17,7 @@ cd projet-8-kasa
 
 ## Étape 2 — Lancer le backend
 
-Dans un premier terminal, depuis la racine du projet, exécuter les commandes suivantes.
+Dans un premier terminal, depuis la racine du projet, exécutez les commandes suivantes.
 
 ```bash
 cd backend
@@ -29,7 +29,7 @@ node server.js
 
 ## Étape 3 — Lancer le frontend
 
-Dans un deuxième terminal, depuis la racine du projet, exécuter les commandes suivantes.
+Dans un deuxième terminal, depuis la racine du projet, exécutez les commandes suivantes.
 
 ```bash
 cd frontend
@@ -37,13 +37,15 @@ npm install
 npm run dev
 ```
 
-[Ouvrir le site Kasa](http://localhost:5173/). Si Vite indique un autre port, utilisez le lien affiché dans le deuxième terminal.
+[Ouvrir le site Kasa](http://localhost:5173/).
+
+Si Vite indique un autre port, utilisez le lien affiché dans le terminal.
 
 Gardez les deux terminaux ouverts. Pour les prochains démarrages, vous pouvez sauter les commandes `npm install` si les dépendances sont déjà à jour.
 
 ## Étape 4 — Lancer les tests unitaires
 
-Ouvrez un troisième terminal dans VS Code à la racine du projet (`projet-8-kasa`), puis exécutez les deux commandes suivantes.
+Ouvrez un troisième terminal dans VS Code à la racine du projet (`projet-8-kasa`), puis exécutez les commandes suivantes.
 
 ```bash
 cd frontend
@@ -51,3 +53,5 @@ npx vitest run
 ```
 
 Si le terminal est déjà dans `frontend`, lancez uniquement `npx vitest run`.
+
+Les tests utilisent Vitest et React Testing Library pour vérifier le fonctionnement des composants `Card` et `Collapse`.
