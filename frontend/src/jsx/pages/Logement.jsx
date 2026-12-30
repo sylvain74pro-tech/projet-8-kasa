@@ -49,14 +49,14 @@ function LogementDetails({ id }) {
             }
         }
 
-        fetchProperty()
+        void fetchProperty()
         // Annule la requête si la fiche est quittée avant la réponse.
         return () => controller.abort()
     }, [id])
 
     // Dans ce cas la route existe, mais l’API ne connaît pas cet identifiant.
     if (result.status === 'missing') return <NotFound />
-    if (result.status === 'loading') return <main className="logement"><p role="status">Chargement du logement…</p></main>
+    if (result.status === 'loading') return <main className="logement"><p><output>Chargement du logement.</output></p></main>
     if (result.status === 'error') return <main className="logement"><p role="alert">Impossible de charger le logement.</p></main>
 
     const { property } = result

@@ -19,7 +19,7 @@ export default function Gallery({ pictures, title }) {
 
     return (
         <section className="gallery" aria-label="Photos du logement">
-            <img src={pictures[index]} alt={`${title} — photo ${index + 1} sur ${count}`} />
+            <img src={pictures[index]} alt={`${title} - ${index + 1} sur ${count}`} />
             {/* On affiche les boutons et le compteur si plusieurs photos sont disponibles. Pour le compteur, index + 1 transforme l’indice en numéro de photo. */}
             {count > 1 && (
                 <>
