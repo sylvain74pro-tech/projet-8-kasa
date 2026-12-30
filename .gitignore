@@ -3,3 +3,5 @@ node_modules
 frontend/.npm-cache/
 frontend/dist/
 /backup-projet-8/
+/frontend/coverage/
+/projet-8-kasa/
