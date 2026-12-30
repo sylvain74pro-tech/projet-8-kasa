@@ -1,4 +1,4 @@
-// Associe les URL aux pages. :id identifie un logement et la route * affiche la page 404 pour les chemins inconnus.
+      // Associe les URL aux pages. :id identifie un logement et la route * affiche la page 404 pour les chemins inconnus.
 
 import { Route, Routes } from 'react-router'
 import Layout from '../components/Layout.jsx'
