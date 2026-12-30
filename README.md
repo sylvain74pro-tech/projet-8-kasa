@@ -49,9 +49,9 @@ Ouvrez un troisième terminal dans VS Code à la racine du projet (`projet-8-kas
 
 ```bash
 cd frontend
-npx vitest run
+npm test
 ```
 
-Si le terminal est déjà dans `frontend`, lancez uniquement `npx vitest run`.
+Si le terminal est déjà dans `frontend`, lancez uniquement `npm test`.
 
 Les tests utilisent Vitest et React Testing Library pour vérifier le fonctionnement des composants `Card` et `Collapse`.
